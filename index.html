@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Admin - Puntos de Interés</title>
+	<link rel="stylesheet" href="styles.css" />
+	<!-- Leaflet -->
+	<link
+		rel="stylesheet"
+		href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+		integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+		crossorigin=""
+	/>
+	<script
+		src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+		integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+		crossorigin=""
+		defer
+	></script>
+
+  <!-- Firebase SDKs -->
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.0/firebase-auth-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+
+  <!-- Config y App -->
+  <script defer src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <h2>Iniciar Sesión - Admin</h2>
+      <form id="loginForm">
+        <input type="email" id="emailLogin" placeholder="Email" required />
+        <input type="password" id="passwordLogin" placeholder="Contraseña" required />
+        <button type="submit" class="btn primary">Entrar</button>
+        <div id="loginError" class="error-msg"></div>
+      </form>
+    </div>
+  </div>
+
+  <header>
+    <h1>Panel Administrador - Puntos de Interés</h1>
+    <div class="header-right">
+      <div id="env-status" class="env-status"></div>
+      <button id="btnLogout" class="btn" style="display:none;">Cerrar Sesión</button>
+    </div>
+  </header>	<main class="layout">
+		<section class="list-panel">
+			<div class="toolbar">
+				<button id="btnNuevo" class="btn primary">Nuevo</button>
+				<button id="btnEliminar" class="btn danger" title="Eliminar punto seleccionado">Eliminar</button>
+				<span id="totalCount" class="muted"></span>
+			</div>
+
+			<table class="tabla" id="tablaPuntos">
+				<thead>
+					<tr>
+						<th>Nombre</th>
+						<th>Categoría</th>
+						<th>Activo</th>
+						<th>Lat</th>
+						<th>Lng</th>
+					</tr>
+				</thead>
+				<tbody id="tbodyPuntos"></tbody>
+			</table>
+		</section>
+
+		<section class="edit-panel">
+			<form id="formPunto" class="form">
+				<input type="hidden" id="puntoId" />
+
+				<div class="form-row">
+					<label for="nombre">Nombre</label>
+					<input id="nombre" placeholder="Nombre del lugar" required />
+				</div>
+
+				<div class="form-row">
+					<label for="descripcion">Descripción</label>
+					<textarea id="descripcion" placeholder="Descripción breve"></textarea>
+				</div>
+
+				<div class="form-row">
+					<label for="categoria">Categoría</label>
+					<input id="categoria" placeholder="Parque, Restaurante, Veterinaria..." />
+				</div>
+
+				<div class="form-row grid-2">
+					<div>
+						<label for="latitud">Latitud</label>
+						<input id="latitud" type="number" step="any" placeholder="4.85" />
+					</div>
+					<div>
+						<label for="longitud">Longitud</label>
+						<input id="longitud" type="number" step="any" placeholder="-74.03" />
+					</div>
+				</div>
+
+				<div class="form-row inline">
+					<label><input type="checkbox" id="activo" checked /> Activo</label>
+				</div>
+
+				<div class="form-row">
+					<label>Imagen</label>
+					<div class="image-row">
+						<img id="imagenPreview" alt="Sin imagen" />
+						<div>
+							<input type="file" id="inputImagen" accept="image/*" />
+							<button type="button" id="btnSubirImagen" class="btn">Subir/Reemplazar imagen</button>
+						</div>
+					</div>
+					<small id="imagenUrlText" class="muted"></small>
+				</div>
+
+				<div id="map" class="map"></div>
+
+				<div class="actions">
+					<button type="submit" class="btn primary">Guardar</button>
+					<button type="button" id="btnCancelar" class="btn">Cancelar</button>
+				</div>
+			</form>
+		</section>
+	</main>
+
+	<footer>
+		<small>Usa el mapa para ubicar el marcador. Arrástralo o haz clic en el mapa para ajustar lat/lng.</small>
+	</footer>
+
+	<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

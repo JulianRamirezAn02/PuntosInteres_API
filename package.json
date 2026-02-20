@@ -1,0 +1,16 @@
+{
+  "name": "puntos_interesview",
+  "version": "1.0.0",
+  "description": "admin view",
+  "license": "ISC",
+  "author": "Julian",
+  "type": "commonjs",
+  "main": "app.js",
+  "scripts": {
+    "start": "npx http-server -p 8080 -c-1"
+  },
+  "keywords": [],
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
